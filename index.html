@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Follow-Up & Payment Reminder Generator — Free by CreatorLab Tools</title>
+  <meta name="description" content="Free client follow-up email generator for freelancers: proposal follow-ups, overdue invoice reminders and friendly check-ins — 3 email variants, a short DM, subject lines and an escalation timeline. Demo mode in English + Bangla, bring your own Gemini or OpenAI key for any language." />
+  <meta name="keywords" content="client follow up email, payment reminder email, overdue invoice reminder, proposal follow up, freelancer email templates, client check in email" />
+  <meta property="og:title" content="Client Follow-Up & Payment Reminder Generator — Free" />
+  <meta property="og:description" content="Proposal follow-up, overdue invoice or check-in: 3 ready-to-send emails, a DM, subject lines and an escalation timeline. Free." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff0000'/%3E%3Cpath d='M40 30l35 20-35 20z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Client Follow-Up & Payment Reminder Generator home">
+      <span class="play" aria-hidden="true">▶</span>
+      <span>Client Follow-Up <strong>Generator</strong></span>
+    </a>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge badge-demo">🟡 Free Demo Mode</span>
+      <a class="buy-btn" href="PRODUCT_LINK_TBD" target="_blank" rel="noopener">Get it FREE on Gumroad</a>
+      <button id="openSettings" class="btn btn-ghost" type="button">⚙ Settings / API Key</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BY CREATORLAB TOOLS · FREE</p>
+      <h1>Clients gone quiet? <span>Follow up without the awkwardness.</span></h1>
+      <p class="sub">Pick the situation — proposal follow-up, overdue invoice, or friendly check-in — and get 3 ready-to-send emails (gentle → firm → final), a short DM, subject lines, and exactly when to send each one.</p>
+      <a class="buy-btn" href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">Free source code + more tools — CreatorLab Tools store →</a>
+    </section>
+    <section class="panel" aria-labelledby="generatorTitle">
+      <h2 id="generatorTitle" class="sr-only">Client Follow-Up & Payment Reminder Generator</h2>
+      <form id="generatorForm">
+        <div class="grid">
+          <label class="field"><span>Client name *</span>
+            <input id="clientName" type="text" maxlength="80" placeholder="e.g. Sarah from Bloom Studio" required /></label>
+          <label class="field"><span>Your name (optional)</span>
+            <input id="senderName" type="text" maxlength="80" placeholder="e.g. Alex Rahman" /></label>
+          <label class="field"><span>Project *</span>
+            <input id="project" type="text" maxlength="140" placeholder="e.g. logo + brand identity package" required /></label>
+          <label class="field"><span>Message type</span>
+            <select id="messageType">
+              <option>Proposal follow-up</option>
+              <option>Overdue invoice reminder</option>
+              <option>Friendly check-in</option>
+            </select></label>
+          <label class="field"><span>Amount (if invoice / proposal)</span>
+            <input id="amount" type="text" inputmode="decimal" maxlength="20" placeholder="e.g. 850" /></label>
+          <label class="field"><span>Currency</span>
+            <select id="currency">
+              <option value="USD">USD — US Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="BDT">BDT — Bangladeshi Taka (৳)</option>
+              <option value="INR">INR — Indian Rupee (₹)</option>
+              <option value="AUD">AUD — Australian Dollar (A$)</option>
+              <option value="CAD">CAD — Canadian Dollar (C$)</option>
+              <option value="AED">AED — UAE Dirham</option>
+              <option value="PKR">PKR — Pakistani Rupee (Rs)</option>
+              <option value="PHP">PHP — Philippine Peso (₱)</option>
+            </select></label>
+          <label class="field"><span>Due date (if any)</span>
+            <input id="dueDate" type="date" />
+            <small>For overdue invoices, days late are counted from this date.</small></label>
+          <label class="field"><span>Tone</span>
+            <select id="tone">
+              <option>Friendly &amp; professional</option>
+              <option>Confident &amp; direct</option>
+              <option>Warm &amp; casual</option>
+              <option>Formal</option>
+            </select></label>
+          <label class="field"><span>Language</span>
+            <select id="language">
+              <option>English</option><option>Bangla</option><option>Hindi</option><option>Spanish</option>
+              <option>Arabic</option><option>Portuguese</option><option>French</option><option>German</option>
+              <option>Indonesian</option><option>Urdu</option><option>Turkish</option><option>Russian</option>
+            </select></label>
+        </div>
+        <div class="samples" aria-label="Examples">
+          <span>Try:</span>
+          <button type="button" class="chip" data-sample="0">Overdue invoice $850</button>
+          <button type="button" class="chip" data-sample="1">Bangla proposal follow-up</button>
+          <button type="button" class="chip" data-sample="2">Friendly check-in</button>
+        </div>
+        <div class="mode-row">
+          <span id="modeBadge2" class="badge badge-demo">🟡 Free Demo Mode</span>
+          <span class="fineprint" style="margin:0">Add your Gemini/OpenAI key in Settings to switch to Live AI.</span>
+        </div>
+        <button id="generateBtn" class="btn btn-primary" type="submit">Generate Follow-Up Pack →</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+        <p class="fineprint">No API key? Demo mode works instantly (English + Bangla). Add your own Gemini or OpenAI key in Settings and the output can be written in any language — English, Bangla, Hindi, Spanish, Arabic, Portuguese, French and more. Your key stays in your browser. Messages are drafts to review — they don't guarantee a reply or payment.</p>
+      </form>
+    </section>
+    <section id="resultsSection" class="results hidden" aria-labelledby="resultsTitle">
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">Your follow-up pack</h2>
+          <p id="resultsMeta">Start gentle. Escalate on the timeline, not on emotion.</p>
+        </div>
+        <div class="results-actions">
+          <button id="regenerate" class="btn btn-ghost" type="button">↻ Regenerate</button>
+          <button id="copyAll" class="btn btn-ghost" type="button">Copy full pack</button>
+          <button id="downloadTxt" class="btn btn-ghost" type="button">Download .txt</button>
+        </div>
+      </div>
+      <div id="results" class="pack-grid"></div>
+      <p class="fineprint">Review every message before sending and keep records of invoices and agreements. These drafts do not guarantee a reply or payment, and they are not legal advice — for large unpaid amounts, check your contract and local rules.</p>
+    </section>
+    <section class="features">
+      <article><h3>Gentle → firm → final</h3><p>Three escalating variants so you never have to write the awkward email from scratch — or send the angry one first.</p></article>
+      <article><h3>Know when to send what</h3><p>A day-by-day escalation timeline for proposals and overdue invoices, so follow-up becomes a system, not a mood.</p></article>
+      <article><h3>Your key, your control</h3><p>Bring your own Gemini or OpenAI key. No account, no subscription, no server storing your key. Demo mode is free forever.</p></article>
+    </section>
+    <section class="more-tools" aria-labelledby="moreToolsTitle">
+      <h2 id="moreToolsTitle">More Creator Tools</h2>
+      <p>Simple AI tools for creators and freelancers — one-time payment or free, no subscriptions, you own the source code.</p>
+      <div class="tool-grid">
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">
+          <strong>Sponsorship Pitch Email Maker</strong><span>Pitch emails, follow-ups and a media kit for brand deals.</span><em>Source code · $19 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/creator-content-planner" target="_blank" rel="noopener">
+          <strong>30-Day Creator Content Planner</strong><span>A month of daily YouTube &amp; Shorts ideas from one topic.</span><em>Source code · $22 once →</em></a>
+        <a class="tool-card" href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">
+          <strong>TubeTitle Pro</strong><span>10 YouTube titles with CTR score estimates from one topic.</span><em>Source code · $19 once →</em></a>
+      </div>
+      <p class="fineprint">Browse everything, including free downloads, at the <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools store</a>.</p>
+    </section>
+  </main>
+  <footer>
+    Client Follow-Up & Payment Reminder Generator · A free tool by
+    <a href="https://creatorlabtools.gumroad.com" target="_blank" rel="noopener">CreatorLab Tools</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/kpjxpf" target="_blank" rel="noopener">Sponsorship Pitch Maker</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/creator-content-planner" target="_blank" rel="noopener">Content Planner</a>
+    · <a href="https://creatorlabtools.gumroad.com/l/ymngmx" target="_blank" rel="noopener">TubeTitle Pro</a>
+  </footer>
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings / API Key</h2>
+        <button id="closeSettings" class="icon-btn" type="button" aria-label="Close settings">×</button>
+      </div>
+      <p class="muted">Your key is saved only in this browser's localStorage and is sent directly to the provider you choose. Never share your key with anyone. The badge in the header shows 🟢 Live AI Active when a key is saved, or 🟡 Free Demo Mode when it is not.</p>
+      <label class="field"><span>AI provider</span>
+        <select id="provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></label>
+      <label class="field"><span>API key</span>
+        <span class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your API key" />
+          <button id="toggleKey" class="btn btn-ghost" type="button">Show</button>
+        </span></label>
+      <label class="field"><span>Model (advanced)</span>
+        <input id="model" type="text" autocomplete="off" />
+        <small id="modelHint">Default: gemini-2.5-flash (falls back to gemini-1.5-flash if unavailable). Change only if your provider account uses a different model.</small></label>
+      <div class="modal-actions">
+        <button id="clearKey" class="btn btn-danger-ghost" type="button">Remove key</button>
+        <button id="saveSettings" class="btn btn-primary" type="button">Save settings</button>
+      </div>
+      <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="fineprint">Get a free Gemini key from Google AI Studio (aistudio.google.com → Get API key), or an OpenAI key from the OpenAI platform. Provider usage charges, if any, are billed by that provider to your account.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
